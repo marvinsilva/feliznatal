@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz Natal, Débora ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--noite:#0f1f45;--ceu:#263a73;--ouro:#f4cf7a;--papel:#fffaf0;--vinho:#a3213a;--tinta:#3b2a2a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Lora,Georgia,serif;color:var(--papel);background:linear-gradient(var(--noite),var(--ceu) 45%,var(--noite));min-height:100vh;overflow-x:hidden}
+body.fechado{overflow:hidden;height:100vh}
+#neve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+h1,h2,.script{font-family:'Dancing Script',cursive}
+
+#abertura{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(circle at 50% 55%,#3a5196,var(--noite) 70%);transition:opacity .9s,visibility .9s;text-align:center;padding:20px}
+#abertura.sai{opacity:0;visibility:hidden}
+#abertura h1{font-size:2.6rem;color:var(--ouro)}
+#presente{width:min(92vw,380px);aspect-ratio:1/1.1;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#presente canvas{width:100%;height:100%;display:block}
+main{max-width:520px;margin:auto;padding:48px 18px 70px}
+.carta{background:var(--papel);color:var(--tinta);border-radius:6px;padding:34px 26px;box-shadow:0 20px 45px #0007;border:1px solid var(--ouro);outline:6px solid var(--papel);line-height:1.8}
+.carta h2{font-size:2.3rem;color:var(--vinho);line-height:1.2;margin-bottom:18px}
+.carta p{margin-bottom:14px}
+.assina{font-size:1.8rem;color:var(--vinho);text-align:right}
+
+.contador{text-align:center;margin:56px 0}
+.contador h2,.fim{font-size:2.2rem;color:var(--ouro);line-height:1.2}
+.estrela{font-size:3.5rem;color:var(--ouro);text-shadow:0 0 20px var(--ouro);animation:cintila 2s infinite alternate}
+@keyframes cintila{to{opacity:.6;transform:scale(1.15)}}
+#tempo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 14px}
+#tempo div{border:1px solid #f4cf7a66;border-radius:50px 50px 14px 14px;padding:18px 4px 12px;background:#ffffff0d}
+#tempo b{display:block;font-size:2rem;font-variant-numeric:tabular-nums}
+#tempo span{font-size:.85rem;opacity:.8}
+
+.mural{background:var(--papel);color:var(--tinta);padding:12px 12px 8px;border-radius:10px;aspect-ratio:9/16;display:flex;flex-direction:column;box-shadow:0 20px 45px #0007}
+.mural header,.mural footer{text-align:center}
+.mural header{font-size:2rem;color:var(--vinho);padding-bottom:8px}
+.mural footer{font-size:1.5rem;padding-top:6px}
+.grade{flex:1;min-height:0;display:grid;gap:6px;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,minmax(0,1fr))}
+.foto{position:relative;overflow:hidden;border-radius:5px;background:linear-gradient(135deg,#e9d9c3,#d8b9b2);display:flex;align-items:center;justify-content:center;font-size:1.5rem;cursor:pointer}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foto:nth-child(1){grid-column:span 4;grid-row:span 2}
+.foto:nth-child(2),.foto:nth-child(3){grid-column:span 2}
+.foto:nth-child(n+4):nth-child(-n+6){grid-column:span 2}
+.foto:nth-child(7){grid-column:span 3;grid-row:span 2}
+.foto:nth-child(8),.foto:nth-child(9){grid-column:span 3}
+.foto:nth-child(10){grid-column:span 6}
+#extras{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+#extras .foto{aspect-ratio:4/5;border:6px solid var(--papel)}
+.fim{text-align:center;margin-top:44px}
+#zoom{position:fixed;inset:0;z-index:50;background:#000e;display:none;align-items:center;justify-content:center;padding:12px}
+#zoom img{max-width:100%;max-height:100%;border-radius:8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="fechado">
+<canvas id="neve"></canvas>
+
+<section id="abertura">
+  <h1>Débora, tem um presente pra ti</h1>
+  <button id="presente" aria-label="Abrir presente">
+    
+  </button>
+  <p>Toca para abrir</p>
+</section>
+
+<main>
+  <article class="carta">
+    <h2>Feliz Natal, meu amor</h2>
+    <!-- ✏️ EDITE A CARTA AQUI -->
+    <p>Débora,</p>
+    <p>O Natal fala de luz, e a minha tem o teu nome. Desde o dia em que a gente se conheceu, a vida ficou mais bonita, mais leve e com muito mais sentido.</p>
+    <p>Obrigado por cada abraço que me acalma, por cada risada no meio da bagunça e por caminhar do meu lado nos dias fáceis e nos difíceis. Contigo, até o dia mais comum vira lembrança que eu quero guardar.</p>
+    <p>Se eu pudesse pedir um presente, pediria o que já tenho: tu, hoje e em todos os Natais que vierem.</p>
+    <p>Eu te amo. Feliz Natal!</p>
+    <p class="assina script">Com todo o meu amor ❤️</p>
+  </article>
+
+  <section class="contador">
+    <div class="estrela">★</div>
+    <h2>Nossa estrela brilha há</h2>
+    <div id="tempo"></div>
+    <p><i>desde 28 de fevereiro de 2020</i></p>
+  </section>
+
+  <section class="mural">
+    <header class="script">Nossa estrela ✨</header>
+    <div class="grade" id="grade"></div>
+    <footer class="script">desde 28.02.2020 ❤️ Natal 2026</footer>
+  </section>
+  <div id="extras"></div>
+  <p class="fim script">E que ela continue brilhando, sempre.</p>
+</main>
+<div id="zoom"><img alt="Foto ampliada"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+
+// Neve
+const c=$('#neve'),x=c.getContext('2d');
+let W,H;
+function medir(){W=c.width=innerWidth;H=c.height=innerHeight}
+medir();addEventListener('resize',medir);
+const flocos=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*3+1,v:Math.random()*.8+.3,f:Math.random()*6}));
+(function cair(){
+  x.clearRect(0,0,W,H);
+  for(const p of flocos){
+    p.y+=p.v;p.f+=.01;p.x+=Math.sin(p.f)*.4;
+    if(p.y>H+5){p.y=-5;p.x=Math.random()*W}
+    x.beginPath();x.arc(p.x,p.y,p.r,0,7);
+    x.fillStyle='rgba(255,255,255,.8)';x.shadowColor='#fff';x.shadowBlur=6;x.fill();
+  }
+  requestAnimationFrame(cair);
+})();
+
+// Presente 3D
+let abrir=0;
+try{
+  const T=THREE,R=new T.WebGLRenderer({antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(380,418,false);
+  R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+  $('#presente').append(R.domElement);
+  const cena=new T.Scene(),cam=new T.PerspectiveCamera(38,1/1.1,.1,50);
+  cam.position.set(0,3.6,7.6);cam.lookAt(0,.9,0);
+  cena.add(new T.HemisphereLight(0xdfe8ff,0x2a1830,.75));
+  const sol=new T.DirectionalLight(0xfff0d8,.85);sol.position.set(3,6,4);sol.castShadow=true;sol.shadow.mapSize.set(1024,1024);cena.add(sol);
+  const luz=new T.PointLight(0xffc860,0,7);luz.position.y=1.2;cena.add(luz);
+
+  function textura(w,h,pintar){const k=document.createElement('canvas');k.width=w;k.height=h;pintar(k.getContext('2d'));return new T.CanvasTexture(k)}
+  const papel=textura(256,256,g=>{
+    g.fillStyle='#a51d38';g.fillRect(0,0,256,256);g.fillStyle='#e8b95c';
+    for(let i=0;i<5;i++)for(let j=0;j<5;j++){g.beginPath();g.arc(i*56+(j%2)*28,j*56+20,4,0,7);g.fill()}
+  });
+  const vermelho=new T.MeshStandardMaterial({map:papel,roughness:.45,metalness:.15});
+  const ouro=new T.MeshStandardMaterial({color:0xf2c14e,roughness:.3,metalness:.55,emissive:0x3a2600});
+  function peca(geo,mat,pai,x=0,y=0,z=0){const m=new T.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;pai.add(m);return m}
+  const B=(a,b,c)=>new T.BoxGeometry(a,b,c);
+
+  const tudo=new T.Group();cena.add(tudo);
+  peca(B(2,1.6,2),vermelho,tudo,0,.2);
+  peca(B(.36,1.61,2.03),ouro,tudo,0,.2);peca(B(2.03,1.61,.36),ouro,tudo,0,.2);
+  const tampa=new T.Group();tampa.position.y=1.17;tudo.add(tampa);
+  peca(B(2.18,.4,2.18),vermelho,tampa);
+  peca(B(.36,.42,2.21),ouro,tampa);peca(B(2.21,.42,.36),ouro,tampa);
+  // laço
+  for(const l of[-1,1]){
+    const alca=peca(new T.TorusGeometry(.38,.11,16,48),ouro,tampa,l*.38,.45);
+    alca.rotation.z=l*.45;alca.scale.set(1,.65,1.7);
+    const ponta=peca(B(.75,.05,.24),ouro,tampa,l*.45,.23,.35);ponta.rotation.y=-l*.6;
+  }
+  peca(new T.SphereGeometry(.2,24,24),ouro,tampa,0,.33);
+
+  const frente=textura(512,336,g=>{
+    g.fillStyle='#fffaf0';g.fillRect(0,0,512,336);g.strokeStyle='#d9c39a';g.lineWidth=4;
+    g.beginPath();g.moveTo(0,0);g.lineTo(256,190);g.lineTo(512,0);g.stroke();
+    g.fillStyle='#a3213a';g.beginPath();g.arc(256,185,36,0,7);g.fill();
+    g.fillStyle='#f4cf7a';g.font='44px Georgia';g.textAlign='center';g.fillText('D',256,200);
+    g.fillStyle='#a3213a';g.font='44px Georgia';g.fillText('Para Débora',256,290);
+  });
+  const carta=peca(B(1.7,1.12,.05),new T.MeshBasicMaterial({map:frente}),tudo,0,.3);carta.visible=false;
+
+  const chao=new T.Mesh(new T.PlaneGeometry(12,12),new T.ShadowMaterial({opacity:.35}));
+  chao.rotation.x=-Math.PI/2;chao.position.y=-.6;chao.receiveShadow=true;cena.add(chao);
+
+  const N=220,pos=new Float32Array(N*3),vel=[];
+  for(let i=0;i<N;i++){pos[i*3+1]=1;vel.push([(Math.random()-.5)*2.6,Math.random()*3.5+1,(Math.random()-.5)*2.6])}
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));
+  const ponto=textura(64,64,g=>{const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff');r.addColorStop(.3,'#ffd87a');r.addColorStop(1,'transparent');g.fillStyle=r;g.fillRect(0,0,64,64)});
+  const faiscas=new T.Points(geo,new T.PointsMaterial({map:ponto,size:.2,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));
+  faiscas.visible=false;cena.add(faiscas);
+
+  const lim=v=>Math.max(0,Math.min(1,v)),suave=v=>1-Math.pow(1-lim(v),3);
+  (function quadro(agora){
+    if($('#abertura').classList.contains('sai')&&agora-abrir>4000)return;
+    const s=agora/1000;
+    if(!abrir){
+      tudo.rotation.y=.6+Math.sin(s*.8)*.3;tudo.position.y=Math.sin(s*2)*.06;
+    }else{
+      const t=(agora-abrir)/1000,a=suave((t-.45)/.9),c=suave((t-.9)/1.3);
+      tudo.rotation.z=t<.45?Math.sin(t*45)*.07:0;
+      tudo.rotation.y+=(0-tudo.rotation.y)*.06;
+      tampa.position.set(a*1.9,1.17+a*2.3,-a*1.5);tampa.rotation.set(-a*1.1,a*2,-a*.9);
+      luz.intensity=a*2.5;
+      carta.visible=t>.8;carta.position.set(0,.3+c*2.2,c*1.2);carta.rotation.set(-c*.3,(1-c)*Math.PI*2,0);
+      const e=t-.5;faiscas.visible=e>0;
+      if(e>0){vel.forEach((v,i)=>pos.set([v[0]*e*.8,1+v[1]*e-1.3*e*e,v[2]*e*.8],i*3));geo.attributes.position.needsUpdate=true;faiscas.material.opacity=lim(2.4-e)}
+    }
+    R.render(cena,cam);requestAnimationFrame(quadro);
+  })(0);
+}catch(e){$('#presente').textContent='Abrir presente';$('#presente').style.color='#f4cf7a'}
+
+$('#presente').onclick=function(){
+  this.onclick=null;abrir=performance.now();
+  setTimeout(()=>{scrollTo(0,0);$('#abertura').classList.add('sai');document.body.classList.remove('fechado')},3100);
+};
+
+// Contador
+const inicio=new Date(2020,1,28);
+function contar(){
+  const a=new Date();
+  let m=(a.getFullYear()-2020)*12+a.getMonth()-1;
+  if(new Date(2020,1+m,28)>a)m--;
+  let s=Math.floor((a-new Date(2020,1+m,28))/1000);
+  const v=[[Math.floor(m/12),'anos'],[m%12,'meses'],[Math.floor(s/86400),'dias'],[Math.floor(s/3600)%24,'horas'],[Math.floor(s/60)%60,'minutos'],[s%60,'segundos']];
+  $('#tempo').innerHTML=v.map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
+}
+contar();setInterval(contar,1000);
+
+// Fotos: pasta "fotos", nomes 1.jpg, 2.jpg ... (até 20)
+function foto(n,pai,fixa){
+  const d=document.createElement('div');d.className='foto';
+  const img=new Image(),ext=['jpg','jpeg','png','JPG','JPEG','PNG','webp'];
+  let i=0;
+  img.alt='Nós dois, foto '+n;
+  img.onerror=()=>{
+    if(++i<ext.length)img.src=`fotos/${n}.${ext[i]}`;
+    else if(fixa){img.remove();d.textContent='❤'}
+    else d.remove();
+  };
+  img.src=`fotos/${n}.${ext[0]}`;
+  d.onclick=()=>{if(img.isConnected){$('#zoom img').src=img.src;$('#zoom').style.display='flex'}};
+  d.append(img);pai.append(d);
+}
+for(let n=1;n<=20;n++)foto(n,n<=10?$('#grade'):$('#extras'),n<=10);
+$('#zoom').onclick=e=>e.currentTarget.style.display='none';
+</script>
+</body>
+</html>
