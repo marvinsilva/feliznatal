@@ -40,14 +40,15 @@ main{max-width:520px;margin:auto;padding:48px 18px 70px}
 .grade{flex:1;min-height:0;display:grid;gap:6px;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,minmax(0,1fr))}
 .foto{position:relative;overflow:hidden;border-radius:5px;background:linear-gradient(135deg,#e9d9c3,#d8b9b2);display:flex;align-items:center;justify-content:center;font-size:1.5rem;cursor:pointer}
 .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.foto:nth-child(1){grid-column:span 4;grid-row:span 2}
-.foto:nth-child(2),.foto:nth-child(3){grid-column:span 2}
-.foto:nth-child(n+4):nth-child(-n+6){grid-column:span 2}
-.foto:nth-child(7){grid-column:span 3;grid-row:span 2}
-.foto:nth-child(8),.foto:nth-child(9){grid-column:span 3}
-.foto:nth-child(10){grid-column:span 6}
+.grade .foto:nth-child(1){grid-column:span 4;grid-row:span 2}
+.grade .foto:nth-child(2),.grade .foto:nth-child(3){grid-column:span 2}
+.grade .foto:nth-child(n+4):nth-child(-n+6){grid-column:span 2}
+.grade .foto:nth-child(7){grid-column:span 3;grid-row:span 2}
+.grade .foto:nth-child(8),.grade .foto:nth-child(9){grid-column:span 3}
+.grade .foto:nth-child(10){grid-column:span 6}
 #extras{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
 #extras .foto{aspect-ratio:4/5;border:6px solid var(--papel)}
+#extras .foto:last-child:nth-child(odd){grid-column:span 2;aspect-ratio:4/3}
 .fim{text-align:center;margin-top:44px}
 #zoom{position:fixed;inset:0;z-index:50;background:#000e;display:none;align-items:center;justify-content:center;padding:12px}
 #zoom img{max-width:100%;max-height:100%;border-radius:8px}
@@ -208,7 +209,7 @@ function contar(){
 }
 contar();setInterval(contar,1000);
 
-// Fotos: pasta "fotos", nomes 1.jpg, 2.jpg ... (até 20)
+// Fotos: pasta "fotos", nomes 1.jpg, 2.jpg ... (até 33)
 function foto(n,pai,fixa){
   const d=document.createElement('div');d.className='foto';
   const img=new Image(),ext=['jpg','jpeg','png','JPG','JPEG','PNG','webp'];
@@ -223,7 +224,7 @@ function foto(n,pai,fixa){
   d.onclick=()=>{if(img.isConnected){$('#zoom img').src=img.src;$('#zoom').style.display='flex'}};
   d.append(img);pai.append(d);
 }
-for(let n=1;n<=20;n++)foto(n,n<=10?$('#grade'):$('#extras'),n<=10);
+for(let n=1;n<=33;n++)foto(n,n<=10?$('#grade'):$('#extras'),n<=10);
 $('#zoom').onclick=e=>e.currentTarget.style.display='none';
 </script>
 </body>
