@@ -53,6 +53,8 @@ main{max-width:520px;margin:auto;padding:48px 18px 70px}
 #zoom{position:fixed;inset:0;z-index:50;background:#000e;display:none;align-items:center;justify-content:center;padding:12px}
 #zoom img{max-width:100%;max-height:100%;border-radius:8px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#som{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;width:46px;height:46px;border-radius:50%;border:1px solid #f4cf7a;background:#0f1f45cc;color:#f4cf7a;font-size:1.4rem;display:none}
+#som.mudo{text-decoration:line-through;opacity:.55}
 </style>
 </head>
 <body class="fechado">
@@ -93,6 +95,7 @@ main{max-width:520px;margin:auto;padding:48px 18px 70px}
   <div id="extras"></div>
   <p class="fim script">E que ela continue brilhando, sempre.</p>
 </main>
+<button id="som" aria-label="Ligar ou desligar música">♫</button>
 <div id="zoom"><img alt="Foto ampliada"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -226,6 +229,43 @@ function foto(n,pai,fixa){
 }
 for(let n=1;n<=33;n++)foto(n,n<=10?$('#grade'):$('#extras'),n<=10);
 $('#zoom').onclick=e=>e.currentTarget.style.display='none';
+
+// Música: usa musica.mp3 se existir; senão, "Noite Feliz" em caixinha de música
+const mp3=new Audio('musica.mp3');mp3.loop=true;mp3.preload='auto';
+let ac,fim=0,tocando=false,usaMp3=false;
+const frase='67 1.5,69 .5,67 1,64 3,',parte='69 2,69 1,72 1.5,71 .5,69 1,'+frase;
+const notas=(frase+frase+'74 2,74 1,71 3,72 2,72 1,67 3,'+parte+parte+'74 2,74 1,77 1.5,74 .5,71 1,72 3,76 3,72 1,67 1,64 1,67 1.5,65 .5,62 1,60 5').split(',').map(n=>n.split(' ').map(Number));
+function caixinha(){
+  if(ac.currentTime<fim-1)return;
+  let t=Math.max(fim,ac.currentTime+.1);
+  for(const[m,d]of notas){
+    const f=440*Math.pow(2,(m-69)/12);
+    for(const[mult,vol]of[[1,.18],[2,.06],[4,.015]]){
+      const o=ac.createOscillator(),g=ac.createGain();
+      o.frequency.value=f*mult;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+1.6);
+      o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.7);
+    }
+    t+=d*.45;
+  }
+  fim=t+1.5;
+}
+function tocar(sim){
+  tocando=sim;$('#som').classList.toggle('mudo',!sim);
+  if(usaMp3){sim?mp3.play():mp3.pause()}else if(ac){sim?ac.resume():ac.suspend()}
+}
+$('#presente').addEventListener('click',()=>{
+  $('#som').style.display='block';
+  const AC=window.AudioContext||window.webkitAudioContext;
+  ac=new AC();ac.resume();
+  mp3.play().then(()=>{usaMp3=true;tocar(tocando)}).catch(()=>{caixinha();setInterval(caixinha,500)});
+  tocando=true;
+},{once:true});
+$('#som').onclick=()=>tocar(!tocando);
+document.addEventListener('visibilitychange',()=>{
+  if(!tocando)return;
+  if(document.hidden){usaMp3?mp3.pause():ac.suspend()}else{usaMp3?mp3.play():ac.resume()}
+});
 </script>
 </body>
 </html>
